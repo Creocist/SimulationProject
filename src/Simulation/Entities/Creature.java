@@ -1,7 +1,4 @@
 package Simulation.Entities;
-
-
-import Simulation.BFSmove;
 import Simulation.Coordinates;
 import Simulation.WorldMap;
 

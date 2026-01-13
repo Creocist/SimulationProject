@@ -27,8 +27,8 @@ public class BFSmove {
                 return path.size() > 1 ? path.get(1) :start;
             }
             for (int[] dir : directions){
-                int newX = current.getX()+dir[0];
-                int newY = current.getY()+dir[1];
+                int newX = current.x()+dir[0];
+                int newY = current.y()+dir[1];
                 Coordinates neighbor = new Coordinates(newX,newY);
 
                 if (newX >= 0 && newX < map.getMapWidth() && newY >= 0 && newY < map.getMapLength() && map.isTileEmpty(neighbor)){
@@ -44,8 +44,8 @@ public class BFSmove {
 
     private static boolean isTargetAdjacent(WorldMap map, Coordinates cell, Predicate<Entity> target) {
         for (int[] dir : directions) {
-            int nx = cell.getX() + dir[0];
-            int ny = cell.getY() + dir[1];
+            int nx = cell.x() + dir[0];
+            int ny = cell.y() + dir[1];
             if (nx < 0 || nx >= map.mapWidth || ny < 0 || ny >= map.mapLength) continue;
             Entity e = map.entities.get(new Coordinates(nx, ny));
             if (e != null && target.test(e)) {

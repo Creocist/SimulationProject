@@ -1,6 +1,6 @@
 package Simulation;
 
-import Simulation.Actions.Eating;
+import Simulation.Actions.LocateFood;
 import Simulation.Actions.Movement;
 import Simulation.Entities.Creature;
 import Simulation.Entities.Entity;
@@ -70,7 +70,7 @@ public class Simulation extends Thread{
             for(int i=0;i<c.getSpeed();i++) {
                 Movement.moveCreature(map, c);
             }
-            c.eat(map, Eating.findFood(map,c));
+            c.eat(map, LocateFood.findFood(map,c));
             }
         }
 }

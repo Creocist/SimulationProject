@@ -7,12 +7,14 @@ import java.util.Scanner;
 public class UserInput {
     Scanner scanner = new Scanner(System.in);
     public void command(Simulation sim){
-        while(true){
+        boolean run = true;
+        while(run){
             System.out.println("Enter command:");
             System.out.println("To simulate 1 turn - sim1");
             System.out.println("To simulate continuously - start");
             System.out.println("To stop the simulation - stop");
             System.out.println("To add an entity - add");
+            System.out.println("To exit the program - exit");
             String command = scanner.nextLine().toLowerCase();
             switch (command){
                 case "sim1":
@@ -34,6 +36,9 @@ public class UserInput {
                     String entityName = scanner.nextLine();
                     AddEntity.addEntity(sim.getMap(), entityName);
                     MapRenderer.render(sim.getMap());
+                    break;
+                case "exit":
+                    run=false;
                     break;
                 default:
                     System.out.println("Incorrect input");

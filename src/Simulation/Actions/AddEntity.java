@@ -21,8 +21,9 @@ public class AddEntity {
                     case "predator":
                         entity = new Predator(coordinates);
                         break;
-                    case "bgobject":
+                    case "object":
                         entity = new BgObjects(coordinates);
+                        break;
                     default:
                         System.out.println("Illegal type: " + entityName);
                         break;
